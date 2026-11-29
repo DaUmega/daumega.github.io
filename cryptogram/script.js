@@ -10,7 +10,7 @@
    with no free letters, 2 lives, 1 hint. Extreme starts with no
    free letters, 1 life, no hints. A hint reveals one
    letter and does not use a life. When lives run out the round
-   locks, the quote is not revealed, and you can Retry the same
+   locks, and you can Reveal the quote, Retry the same
    quote with new numbers, or try a New puzzle instead. Every new
    round, including a retry, shuffles the numbers again.
    Phrases come from phrases.js (PHRASES, uppercase). To add more,
@@ -163,7 +163,7 @@ function endRoundOutOfTries() {
   S.failed = true;
   S.xNum = null;
   renderAll();
-  setStatus("Out of lives. Retry this puzzle, or try a new one.", "lose");
+  setStatus("Out of lives. Reveal the quote, retry this puzzle, or try a new one.", "lose");
 }
 
 /* --- input --- */
@@ -247,8 +247,10 @@ function hint() {
 }
 
 function reveal() {
-  if (!S || S.done) return;
+  if (!S || S.won || S.revealed) return;
+  if (S.done && !S.failed) return;
   for (const n of codeNumbers()) S.guess[n] = truePlain(n);
+  S.xNum = null;
   S.done = true;
   S.won = false;
   S.revealed = true;
@@ -341,19 +343,22 @@ function renderAll() {
   renderPuzzle();
   renderKbd();
   $("tries").textContent = S.done
-    ? (S.won ? "Solved!" : (S.failed ? "Out of lives." : "Revealed."))
+    ? (S.won ? "Solved!" : (S.revealed ? "Revealed." : (S.failed ? "Out of lives." : "Revealed.")))
     : "Lives: " + "❤️".repeat(S.maxWrong - S.wrong) + "  Hints: " + S.hintsLeft;
   $("hintBtn").disabled = S.done || S.hintsLeft <= 0;
   $("retryBtn").disabled = !S.failed;
+  $("revealBtn").disabled = S.won || S.revealed || (S.done && !S.failed);
   document.querySelectorAll("#diffSeg button").forEach(b => {
     b.classList.toggle("on", b.dataset.diff === S.difficulty);
   });
   if (S.done) {
     setStatus(S.won
       ? "Solved! The quote was: " + S.phrase
-      : (S.failed
-        ? "Out of lives. Retry this puzzle, or try a new one."
-        : "Revealed. This puzzle does not count as a win."));
+      : (S.revealed
+        ? "Revealed. This puzzle does not count as a win."
+        : (S.failed
+          ? "Out of lives. Reveal the quote, retry this puzzle, or try a new one."
+          : "Revealed. This puzzle does not count as a win.")));
   }
 }
 
