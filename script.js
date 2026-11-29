@@ -14,6 +14,7 @@ const games = [
   { name: "Snake", desc: "Classic Snake. 20x20 by default, custom size and speed, arrows, WASD, swipe, and D-pad. Best score saves locally.", link: "snake/index.html"},
   { name: "Memory Match", desc: "Flip pairs to match. 4x4 by default, custom grids, moves and timer, best moves per grid size saves locally.", link: "memory/index.html"},
   { name: "Hangman", desc: "Guess the word in 6 wrong guesses. The word can be any length, on-screen keyboard. Wins and losses save locally.", link: "hangman/index.html"},
+  { name: "Cryptogram", desc: "Decode the hidden quote. Numbers 1-26 under the letters, same number always means the same letter. 4 difficulties, lives and hints.", link: "cryptogram/index.html" },
   { name: "2048", desc: "Slide tiles as long as you can. Arrow keys, WASD, and swipe. Score and best save locally.", link: "2048/index.html"},
   { name: "Minesweeper", desc: "Classic Minesweeper. Beginner, Intermediate, and Expert, first click always safe. Best times save locally.", link: "minesweeper/index.html"},
 ];
