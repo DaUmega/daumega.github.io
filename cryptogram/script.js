@@ -10,9 +10,11 @@
    with no free letters, 2 lives, 1 hint. Extreme starts with no
    free letters, 1 life, no hints. A hint reveals one
    letter and does not use a life. When lives run out the round
-   locks, and you can Reveal the quote, Retry the same
-   quote with new numbers, or try a New puzzle instead. Every new
-   round, including a retry, shuffles the numbers again.
+   locks, and you can Reveal the quote or Retry the same
+   quote with new numbers, or try a New puzzle instead. Reveal
+   is a choice, not a preview: once you Reveal, Retry is blocked
+   for that round. Every new round, including a retry, shuffles
+   the numbers again.
    Phrases come from phrases.js (PHRASES, uppercase). To add more,
    add one line to phrases.js, no code change needed here. Falls back
    to a small inline list if PHRASES is missing, so the game still
@@ -117,23 +119,24 @@ function loadCurrentPuzzle(keepCode) {
   const numbers = codeNumbers();
   S.selected = numbers.length ? numbers[0] : null;
   renderAll();
-  if (!$("status").textContent) setStatus("");
+  setStatus("");
 }
 
 function newPuzzle() {
   const phrases = getPhrases();
   S.deckPos++;
+  let reshuffled = false;
   if (S.deckPos >= S.deck.length) {
     S.deck = newDeck(phrases.length);
     S.deckPos = 0;
-    setStatus("Deck reshuffled.", "info");
+    reshuffled = true;
   }
   loadCurrentPuzzle(false);
-  if ($("status").textContent !== "Deck reshuffled.") setStatus("");
+  setStatus(reshuffled ? "Deck reshuffled." : "", reshuffled ? "info" : undefined);
 }
 
 function retryPuzzle() {
-  if (!S || !S.failed) return;
+  if (!S || !S.failed || S.revealed) return;
   loadCurrentPuzzle(false);
   setStatus("Same quote, new numbers. Lives and hints are full again.", "info");
 }
@@ -206,6 +209,12 @@ function guessLetter(ch) {
 
 function clearSelected() {
   if (!S || S.done || S.selected === null || S.selected === undefined) return;
+  if (S.xNum === S.selected) {
+    S.xNum = null;
+    setStatus("Cleared the X on " + S.selected + ".");
+    renderAll();
+    return;
+  }
   if (S.guess[S.selected]) {
     delete S.guess[S.selected];
     S.xNum = null;
@@ -275,9 +284,9 @@ function renderPuzzle() {
         b.setAttribute("aria-label", "number " + num);
         if (S.guess[num]) b.classList.add("filled");
         if (S.xNum === num) b.classList.add("x");
-        if (S.selected === num) b.classList.add("selected");
-        else if (S.selected !== null && S.selected !== undefined && S.guess[S.selected] && S.guess[num] === S.guess[S.selected]) b.classList.add("same");
-        if (S.done) b.classList.add("done");
+        if (!S.done && S.selected === num) b.classList.add("selected");
+        else if (!S.done && S.selected !== null && S.selected !== undefined && S.guess[S.selected] && S.guess[num] === S.guess[S.selected]) b.classList.add("same");
+        if (S.done && (S.won || S.revealed)) b.classList.add("done");
         const g = document.createElement("span");
         g.className = "guess";
         g.textContent = S.xNum === num ? "X" : (S.guess[num] || "");
@@ -346,7 +355,7 @@ function renderAll() {
     ? (S.won ? "Solved!" : (S.revealed ? "Revealed." : (S.failed ? "Out of lives." : "Revealed.")))
     : "Lives: " + "❤️".repeat(S.maxWrong - S.wrong) + "  Hints: " + S.hintsLeft;
   $("hintBtn").disabled = S.done || S.hintsLeft <= 0;
-  $("retryBtn").disabled = !S.failed;
+  $("retryBtn").disabled = !S.failed || S.revealed;
   $("revealBtn").disabled = S.won || S.revealed || (S.done && !S.failed);
   document.querySelectorAll("#diffSeg button").forEach(b => {
     b.classList.toggle("on", b.dataset.diff === S.difficulty);

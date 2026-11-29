@@ -48,7 +48,7 @@ button.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(
   transition: border-color .15s;
 }
 #hintBtn:hover, #revealBtn:hover, #retryBtn:hover { border-color: rgba(6,182,212,.5); }
-#hintBtn:disabled, #retryBtn:disabled { cursor: not-allowed; opacity: .45; }
+#hintBtn:disabled, #revealBtn:disabled, #retryBtn:disabled { cursor: not-allowed; opacity: .45; }
 .seg { display: inline-flex; background: var(--surf); border: 1px solid var(--border); border-radius: .625rem; padding: .25rem; gap: .25rem; }
 .seg button {
   padding: .35rem .85rem; font-family: var(--mono); font-size: .78rem; font-weight: 600;
