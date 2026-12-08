@@ -1,6 +1,9 @@
 // Each writeup is a plain .txt file parsed at view-time by reader.html.
 // Add new writeups here after publishing the .txt file into /writeups/.
 const writeups = [
+  { title: "2026 Adtran SmartOS - JUCI Command Injection (CVE-2026-132192)", tag: "CVE", date: "2026-12-07", file: "writeups/202612_cve-2026-132192.txt" },
+  { title: "2026 Adtran SmartOS - Netdata Missing Authorization (CVE-2026-146817)", tag: "CVE", date: "2026-12-08", file: "writeups/202612_cve-2026-146817.txt" },
+  { title: "2026 Adtran SmartOS - Hardcoded SSH Key (CVE-2026-146816)", tag: "CVE", date: "2026-12-08", file: "writeups/202612_cve-2026-146816.txt" },
   { title: "2025 Hackfest - SilentShadow", tag: "CTF", date: "2025-10-16", file: "writeups/202510_hackfest_silentshadow.txt" },
   { title: "2025 HTB - Code", tag: "HTB", date: "2025-01-01", file: "writeups/202501_htb_code.txt" },
   { title: "2025 HTB - Artificial", tag: "HTB", date: "2025-01-01", file: "writeups/202501_htb_artificial.txt" },
